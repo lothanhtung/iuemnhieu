@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thư gửi Phương Nga ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial;
+color:white;
+overflow:hidden;
+}
+
+.box{
+background:rgba(0,0,0,0.35);
+padding:40px;
+border-radius:20px;
+width:650px;
+text-align:center;
+backdrop-filter:blur(10px);
+z-index:2;
+}
+
+h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+#text{
+font-size:20px;
+line-height:1.7;
+min-height:120px;
+}
+
+button{
+margin-top:25px;
+padding:14px 30px;
+font-size:20px;
+border:none;
+border-radius:12px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:fly 6s linear infinite;
+}
+
+@keyframes fly{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-900px);opacity:0;}
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="box">
+
+<h1>Gửi Phương Nga ❤️</h1>
+
+<div id="text"></div>
+
+<button onclick="love()">He he em iu</button>
+
+<p id="extra"></p>
+
+</div>
+
+<!-- Nhạc nền Valentine -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/3V_1v4YvQ8o?autoplay=1&loop=1&playlist=3V_1v4YvQ8o"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<script>
+
+const message =
+"Phương Nga à... \
+Anh không giỏi nói những lời hoa mỹ. \
+Nhưng từ khi em xuất hiện, cuộc sống của anh trở nên vui hơn rất nhiều. \
+Anh thật sự rất trân trọng từng khoảnh khắc khi có em bên cạnh. \
+Hy vọng rằng chúng ta sẽ còn cùng nhau đi qua thật nhiều ngày tháng phía trước. ❤️";
+
+let i=0;
+
+function typing(){
+if(i < message.length){
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+
+typing();
+
+function love(){
+
+document.getElementById("extra").innerHTML =
+"Anh thương Phương Nga rất nhiều ❤️";
+
+for(let i=0;i<50;i++){
+createHeart();
+}
+
+launchFireworks();
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+
+}
+
+setInterval(createHeart,800);
+
+
+/* FIREWORKS */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function launchFireworks(){
+
+for(let i=0;i<100;i++){
+
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+vx:(Math.random()-0.5)*6,
+vy:(Math.random()-0.5)*6,
+life:100
+});
+
+}
+
+}
+
+function animate(){
+
+ctx.fillStyle="rgba(0,0,0,0.1)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,Math.PI*2);
+ctx.fillStyle="yellow";
+ctx.fill();
+
+if(p.life<=0){
+particles.splice(index,1);
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
